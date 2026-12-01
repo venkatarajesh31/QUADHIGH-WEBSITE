@@ -142,6 +142,7 @@
     const controls = Array.from(form.elements).filter(control => !control.disabled);
     controls.forEach(control => { control.disabled = true; });
     showStatus('Sending your inquiry…', true);
+    window.dispatchEvent(new Event('quadhigh:inquiry-attempt'));
 
     try {
       const result = await sendInquiry({ id: lastAttempt.id, ...fields });
@@ -154,6 +155,7 @@
       form.reset();
       lastAttempt = undefined;
       showReceipt();
+      window.dispatchEvent(new Event('quadhigh:inquiry-saved'));
     } catch {
       showStatus('Unable to confirm the save. Your answers are still here. Please try again.');
     } finally {

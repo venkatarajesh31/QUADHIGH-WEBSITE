@@ -4,14 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d1b3e">
+  <meta name="quadhigh-analytics-id" content="G-9HYM4TB2HB">
+  <meta name="quadhigh-analytics-preview-id" content="">
   <title>QUADHIGH | NetSuite Consulting, Implementation &amp; Support</title>
   <meta name="description" content="Make NetSuite work the way your business does. QUADHIGH specializes in customization, integrations and ongoing support, backed by 15+ years of team experience.">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
-  <link rel="stylesheet" href="css/styles.css?v=5.3">
+  <link rel="stylesheet" href="css/styles.css?v=5.5">
   <script src="js/main.js?v=5.3" defer></script>
   <script src="js/hero-motion.js" defer></script>
-  <script src="js/contact.js?v=5.3" defer></script>
+  <script src="js/contact.js?v=5.5" defer></script>
+  <script src="js/site-metrics.js?v=5.5" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -316,8 +319,17 @@
   </main>
   <footer class="site-footer">
     <div class="wrap footer-row">
+      <button type="button" class="analytics-settings" id="analytics-settings" aria-controls="analytics-consent" aria-expanded="false" hidden>Analytics settings</button>
       <p>&copy; 2026 QUADHIGH. All rights reserved.</p>
     </div>
   </footer>
+  <aside class="analytics-consent" id="analytics-consent" aria-labelledby="analytics-consent-title" hidden>
+    <h2 id="analytics-consent-title">Website analytics</h2>
+    <p>Help us improve the site by allowing Google Analytics to measure visits and interactions. We keep your inquiry details out of analytics. <a href="https://policies.google.com/privacy">Google Privacy Policy</a></p>
+    <div class="analytics-consent-actions">
+      <button type="button" id="analytics-decline">Decline</button>
+      <button type="button" id="analytics-allow">Allow analytics</button>
+    </div>
+  </aside>
 </body>
 </html>
