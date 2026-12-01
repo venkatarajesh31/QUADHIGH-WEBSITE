@@ -30,15 +30,13 @@
     notice.textContent = message;
   }
 
-  function showReceipt(reference) {
+  function showReceipt() {
     if (!receipt) {
-      showStatus(`Inquiry received. Reference ${reference}.`);
+      showStatus('Inquiry received. Thanks for reaching out. Our team will review your message and follow up.');
       return;
     }
-    const confirmation = receipt.content.cloneNode(true);
-    confirmation.querySelector('[data-reference]').textContent = reference;
     notice.classList.add('form-notice--success');
-    notice.replaceChildren(confirmation);
+    notice.replaceChildren(receipt.content.cloneNode(true));
   }
 
   async function submitLocally(inquiry) {
@@ -154,7 +152,7 @@
 
       form.reset();
       lastAttempt = undefined;
-      showReceipt(result.reference);
+      showReceipt();
     } catch {
       showStatus('Unable to confirm the save. Your answers are still here. Please try again.');
     } finally {

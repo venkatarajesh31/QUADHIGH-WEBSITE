@@ -87,8 +87,9 @@ details{border-bottom:1px solid var(--line)}summary{display:flex;align-items:cen
 .inquiry-receipt-copy{min-width:0}
 .inquiry-receipt-copy strong{display:block;color:#125748;font-size:1rem}
 .inquiry-receipt-copy p{margin:2px 0 0;color:inherit;font-size:.875rem;line-height:1.45}
-.inquiry-receipt-copy .inquiry-receipt-reference{margin-top:6px;font-size:.8125rem;font-weight:650}
-.inquiry-receipt-reference span{font-weight:500;overflow-wrap:anywhere}
+.grecaptcha-badge{visibility:hidden}
+.recaptcha-notice{margin:8px 0 0;color:var(--muted);font-size:.75rem;line-height:1.5}
+.recaptcha-notice a{color:#075985;text-decoration:underline;text-underline-offset:2px}
 .contact-form .cta:disabled{background:#dbe4f1;color:#394864;border:0;opacity:1}
 .site-footer{background:var(--navy);padding:.7rem 0}
 .footer-row{display:flex;align-items:center;justify-content:flex-end;min-height:72px}
