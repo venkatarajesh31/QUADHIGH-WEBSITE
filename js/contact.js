@@ -1,6 +1,7 @@
 (() => {
   const form = document.getElementById('contactForm');
   const notice = document.getElementById('form-notice');
+  const receipt = document.getElementById('inquiry-receipt');
   const submitButton = form.querySelector('button[type="submit"]');
   const localOrigin = 'http://127.0.0.1:5212';
   const siteOrigins = ['https://www.quadhigh.com', 'https://quadhigh.com'];
@@ -25,7 +26,19 @@
 
   function showStatus(message) {
     notice.hidden = false;
+    notice.classList.remove('form-notice--success');
     notice.textContent = message;
+  }
+
+  function showReceipt(reference) {
+    if (!receipt) {
+      showStatus(`Inquiry received. Reference ${reference}.`);
+      return;
+    }
+    const confirmation = receipt.content.cloneNode(true);
+    confirmation.querySelector('[data-reference]').textContent = reference;
+    notice.classList.add('form-notice--success');
+    notice.replaceChildren(confirmation);
   }
 
   async function submitLocally(inquiry) {
@@ -141,7 +154,7 @@
 
       form.reset();
       lastAttempt = undefined;
-      showStatus(`Inquiry saved. Your reference is ${result.reference}.`);
+      showReceipt(result.reference);
     } catch {
       showStatus('Unable to confirm the save. Your answers are still here. Please try again.');
     } finally {

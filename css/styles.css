@@ -57,6 +57,38 @@ details{border-bottom:1px solid var(--line)}summary{display:flex;align-items:cen
 .contact-item strong{display:block;color:var(--ink)}
 .contact-item a{color:#075985;text-underline-offset:4px}
 .contact-form{background:var(--panel-accent);border:1px solid var(--panel-line);border-radius:14px;padding:32px;min-width:0}.contact-form h3{font-size:1.35rem}.form-notice{padding:12px;background:#c1d8ef;border-radius:8px;color:var(--ink);margin-bottom:8px}.form-help{font-size:.875rem;color:var(--muted);margin-bottom:24px}.form-help a{color:#075985;font-weight:650;text-decoration:none}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form-group{display:flex;flex-direction:column;gap:7px;margin-bottom:18px;min-width:0}label{font-size:.875rem;font-weight:650}label span{font-size:.75rem;color:var(--muted);font-weight:400}input,select,textarea{width:100%;min-width:0;border:1px solid #a5b7ce;border-radius:6px;padding:10px 12px;color:var(--ink);background:white;font-size:1rem;line-height:1.5}input::placeholder,textarea::placeholder{color:#586884;opacity:1}textarea{resize:vertical}select{appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23475774' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.contact-form .form-notice:empty{margin:0;padding:0}
+.form-notice--success{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:12px 14px;
+  border:1px solid #9bc9c6;
+  background:linear-gradient(120deg,#e2f5eb,#e4f2fc);
+  color:#183b49;
+}
+.inquiry-receipt-icon{
+  display:grid;
+  place-items:center;
+  flex:0 0 28px;
+  height:28px;
+  border-radius:50%;
+  background:#c8eadd;
+  color:#145f4d;
+}
+.inquiry-receipt-icon::before{
+  content:"";
+  width:11px;
+  height:6px;
+  border:solid currentColor;
+  border-width:0 0 2px 2px;
+  transform:translateY(-1px) rotate(-45deg);
+}
+.inquiry-receipt-copy{min-width:0}
+.inquiry-receipt-copy strong{display:block;color:#125748;font-size:1rem}
+.inquiry-receipt-copy p{margin:2px 0 0;color:inherit;font-size:.875rem;line-height:1.45}
+.inquiry-receipt-copy .inquiry-receipt-reference{margin-top:6px;font-size:.8125rem;font-weight:650}
+.inquiry-receipt-reference span{font-weight:500;overflow-wrap:anywhere}
 .contact-form .cta:disabled{background:#dbe4f1;color:#394864;border:0;opacity:1}
 .site-footer{background:var(--navy);padding:.7rem 0}
 .footer-row{display:flex;align-items:center;justify-content:flex-end;min-height:72px}
