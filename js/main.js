@@ -214,5 +214,3 @@ window.addEventListener('scroll', () => {
 window.addEventListener('resize', updateActiveSection);
 window.addEventListener('load', updateActiveSection, { once: true });
 updateActiveSection();
-
-document.getElementById('contactForm').addEventListener('submit', event => event.preventDefault());
