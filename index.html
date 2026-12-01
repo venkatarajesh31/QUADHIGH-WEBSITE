@@ -8,10 +8,10 @@
   <meta name="description" content="Make NetSuite work the way your business does. QUADHIGH specializes in customization, integrations and ongoing support, backed by 15+ years of team experience.">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
-  <link rel="stylesheet" href="css/styles.css?v=inquiry-confirmation">
-  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=5.3">
+  <script src="js/main.js?v=5.3" defer></script>
   <script src="js/hero-motion.js" defer></script>
-  <script src="js/contact.js?v=inquiry-confirmation" defer></script>
+  <script src="js/contact.js?v=5.3" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -258,7 +258,6 @@
           data-inquiry-endpoint="https://script.google.com/macros/s/AKfycbwaBUWY5kcpW3miYkAOKS_fZLprMhAI2psYGliW0vMB3jVTuL3kfNaJWd5rQr2lf0wLWA/exec"
           data-recaptcha-site-key="6LfvHDwuAAAAAE8KNxgdGXkQTTV_6j7b0zOwnphI">
           <h3 id="contact-form-title">Start the conversation</h3>
-          <div id="form-notice" class="form-notice" role="status" aria-atomic="true"></div>
           <template id="inquiry-receipt">
             <span class="inquiry-receipt-icon" aria-hidden="true"></span>
             <div class="inquiry-receipt-copy">
@@ -303,6 +302,7 @@
             <label for="message">Please describe your needs</label>
             <textarea id="message" name="message" rows="5" maxlength="4000" placeholder="Your goals, current challenges, or the help you need…"></textarea>
           </div>
+          <div id="form-notice" class="form-notice" role="status" aria-atomic="true"></div>
           <div class="actions form-actions">
             <button type="submit" class="cta" disabled>Submit Inquiry</button>
           </div>

@@ -24,9 +24,10 @@
     submitButton.disabled = false;
   }
 
-  function showStatus(message) {
+  function showStatus(message, pending = false) {
     notice.hidden = false;
     notice.classList.remove('form-notice--success');
+    notice.classList.toggle('form-notice--pending', pending);
     notice.textContent = message;
   }
 
@@ -35,7 +36,7 @@
       showStatus('Inquiry received. Thanks for reaching out. Our team will review your message and follow up.');
       return;
     }
-    notice.classList.add('form-notice--success');
+    notice.classList.replace('form-notice--pending', 'form-notice--success');
     notice.replaceChildren(receipt.content.cloneNode(true));
   }
 
@@ -140,7 +141,7 @@
 
     const controls = Array.from(form.elements).filter(control => !control.disabled);
     controls.forEach(control => { control.disabled = true; });
-    showStatus('Saving your inquiry…');
+    showStatus('Sending your inquiry…', true);
 
     try {
       const result = await sendInquiry({ id: lastAttempt.id, ...fields });

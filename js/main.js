@@ -79,6 +79,7 @@ else window.addEventListener('load', restoreAnchor, { once: true });
 
 const navLinks = [...nav.querySelectorAll('a')];
 const sectionGroups = [...document.querySelectorAll('main > [data-nav-group]')];
+const contactSection = document.getElementById('contact');
 // Let the browser handle input and momentum, then settle near a section start.
 let settleTimer;
 let settleFrame;
@@ -105,10 +106,13 @@ function settleSection() {
   const reach = Math.min(104, Math.max(72, window.innerHeight * 0.12));
   const overshoot = Math.min(reach, 72);
   const headerHeight = header.offsetHeight;
+  // Leave Contact and the footer to native scrolling, including on short screens.
+  if (contactSection.getBoundingClientRect().top <= headerHeight + 1) return;
   const maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
   let closest;
 
   for (const section of sectionGroups) {
+    if (section === contactSection) continue;
     const boundary = Math.max(0, Math.round(position + section.getBoundingClientRect().top - headerHeight));
     if (boundary > maxScroll + 1) continue;
     const top = boundary >= maxScroll - 1 ? maxScroll : boundary;
