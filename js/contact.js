@@ -83,8 +83,29 @@
     }
   }
 
+  async function getVerificationToken() {
+    let timeout;
+    try {
+      const token = await Promise.race([
+        window.grecaptcha.execute(siteKey, { action: 'submit_inquiry' }),
+        new Promise((_, reject) => {
+          timeout = setTimeout(() => reject(new Error('Verification timed out')), 10000);
+        }),
+      ]);
+      if (!token) throw new Error('Missing verification token');
+      return token;
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
   async function submitThroughAppsScript(inquiry) {
-    const token = await window.grecaptcha.execute(siteKey, { action: 'submit_inquiry' });
+    const token = await getVerificationToken();
+    if (!token) {
+      return { ok: false, message: 'Verification did not finish. Your answers are still here. Try again or email us directly.' };
+    }
     const receiptNonce = window.crypto.randomUUID();
     return new Promise((resolve, reject) => {
       const transport = document.createElement('iframe');
@@ -124,7 +145,12 @@
       }, 25000);
       window.addEventListener('message', receiveReceipt);
       document.body.append(transport, request);
-      request.submit();
+      try {
+        request.submit();
+      } catch (error) {
+        cleanUp();
+        reject(error);
+      }
     });
   }
 
@@ -157,7 +183,7 @@
       showReceipt();
       window.dispatchEvent(new Event('quadhigh:inquiry-saved'));
     } catch {
-      showStatus('Unable to confirm the save. Your answers are still here. Please try again.');
+      showStatus('We could not confirm your inquiry. Your answers are still here. Try again or email us directly.');
     } finally {
       controls.forEach(control => { control.disabled = false; });
     }
